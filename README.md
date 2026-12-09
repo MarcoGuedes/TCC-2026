@@ -267,13 +267,43 @@ tests/          testes rápidos
   originais. Os valores absolutos podem diferir de outras implementações; a comparação entre
   métodos é consistente porque todos usam a mesma rede e o mesmo número de imagens.
 
-## 7. Licença
+## 7. Limitações
+
+As mesmas registradas na seção "Limitações" do TCC, que devem acompanhar qualquer leitura dos
+resultados:
+
+1. O bpp das redes neurais é uma estimativa teórica de entropia, não o tamanho de um arquivo
+   binário gravado em disco.
+2. O cálculo de entropia mudou entre as duas arquiteturas: histogramas independentes por
+   coordenada na densa, modelo aprendido com hiperprior e contexto na final.
+3. A arquitetura final inclui SSIM e LPIPS na função de perda, o que a favorece nesses dois
+   indicadores, ainda que avaliados em imagens inéditas.
+4. Cada configuração foi treinada com uma única semente (41), sem repetições para estimar a
+   variação entre inicializações.
+5. As comparações na mesma taxa usam interpolação linear entre pontos discretos, e as sete faixas
+   dependem dos valores de λ e de qualidade do JPEG escolhidos.
+6. Não há modelos treinados entre cerca de 2,9 e 4,4 bpp, então os pontos em que o JPEG
+   ultrapassa o CAE em PSNR e FID são aproximados.
+7. Pesos e épocas vieram sempre da validação, mas medições intermediárias no teste orientaram
+   escolhas de planejamento, e a remoção das 1.503 cópias ocorreu depois dos treinos.
+8. O JPEG usa a configuração padrão: tabelas psicovisuais, subamostragem 4:2:0 e PSNR medido em
+   RGB, escolhas que penalizam seu PSNR frente a tabelas uniformes ou à medição só na luminância.
+9. Na arquitetura densa, o arredondamento fixo em 8 bits por coordenada também desperdiçava taxa,
+   fator não isolado no diagnóstico.
+10. O AE-GAN recebeu 30 épocas extras de ajuste a partir do CAE, sem um treino de controle
+    equivalente só com perdas de reconstrução.
+11. A grade de 24 combinações adversariais da arquitetura densa só foi executada com 4.500
+    imagens, e as variações de campo receptivo e de peso adversarial da arquitetura final
+    concentraram-se numa única taxa (λ_taxa = 0,1).
+12. A inspeção visual e os dois testes extras usam amostras pequenas, de 6 a 10 imagens.
+
+## 8. Licença
 
 O código é distribuído sob a [licença MIT](LICENSE). O conjunto STL-10, os pesos pré-treinados
 do LPIPS e da InceptionV3 e os artigos citados no TCC pertencem aos respectivos autores e não
 estão incluídos neste repositório.
 
-## 8. Como citar
+## 9. Como citar
 
 > GUEDES, Marco Antonio de Oliveira. **Avaliação comparativa de método de compressão de imagem
 > baseado em *autoencoder* com treinamento adversarial em relação ao JPEG**. 2026. Trabalho de
