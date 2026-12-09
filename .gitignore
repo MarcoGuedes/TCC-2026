@@ -1,0 +1,23 @@
+# Ambientes Python
+.venv/
+.venv-painel/
+__pycache__/
+.pytest_cache/
+
+# Gerados pelo experimento (dados, treinos e avaliações)
+dados/
+execucoes/
+resultados/
+resultados_teste8000/
+logs/
+
+# Pesos e pacotes: publicados na página Releases, não no git
+*.weights.h5
+*.zip
+
+# Material local de apoio ao TCC (inclui cópias de artigos com direitos autorais)
+scripts_tcc/
+
+# Editores
+.idea/
+.vscode/

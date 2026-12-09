@@ -1,0 +1,6 @@
+# Ambiente do painel (.venv-painel) — qualquer Python >= 3.10. Não precisa de TensorFlow.
+# Fica separado porque o Streamlit exige um protobuf mais novo que o do TensorFlow 2.10.
+streamlit
+plotly
+pandas
+numpy

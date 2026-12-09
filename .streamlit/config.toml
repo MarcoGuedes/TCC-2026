@@ -1,0 +1,8 @@
+# O painel roda apenas neste computador e não envia estatísticas de uso.
+[server]
+address = "localhost"
+headless = false
+
+[browser]
+gatherUsageStats = false
+serverAddress = "localhost"

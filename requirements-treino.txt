@@ -1,0 +1,15 @@
+# Ambiente de treino e avaliação (.venv) — Python 3.10, Windows com GPU NVIDIA.
+# O TensorFlow 2.10 é a última versão com GPU no Windows nativo. Os pacotes
+# nvidia-* trazem o CUDA 11 e o cuDNN 8; o pacote tcc os registra sozinho.
+tensorflow==2.10.1
+numpy<2
+nvidia-cuda-runtime-cu11
+nvidia-cublas-cu11
+nvidia-cufft-cu11
+nvidia-curand-cu11
+nvidia-cusolver-cu11
+nvidia-cusparse-cu11
+nvidia-cudnn-cu11<9
+pillow
+pandas
+pytest
