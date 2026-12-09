@@ -1,0 +1,9 @@
+[project]
+name = "tcc"
+version = "1.0.0"
+description = "Compressão de imagens: JPEG x CAE x AE-GAN"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
