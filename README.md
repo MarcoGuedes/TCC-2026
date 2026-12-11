@@ -303,13 +303,59 @@ resultados:
     final concentraram-se em uma única taxa (λ_taxa = 0,1).
 12. A inspeção visual e os dois testes extras usam amostras pequenas, de 6 a 10 imagens.
 
-## 9. Licença
+## 9. Procedência das implementações
+
+Os componentes abaixo são **adaptações** de estruturas propostas em outros trabalhos, aos
+quais pertencem os créditos pela elaboração. A adaptação consistiu em reimplementar cada
+estrutura em TensorFlow e ajustá-la às imagens de 96×96 do STL-10 e ao orçamento
+computacional disponível. A contribuição deste trabalho está no protocolo comparativo e na
+análise dos resultados, não nas arquiteturas.
+
+| Componente | Módulo | Adaptado de |
+|---|---|---|
+| Autoencoder compressivo com quantização e estimativa de bits por entropia | `tcc/compressor.py`, `tcc/taxa.py` | Ballé, Laparra e Simoncelli (2017); Theis et al. (2017) |
+| Ruído uniforme no treino para substituir o arredondamento | `tcc/compressor.py` | Ballé, Laparra e Simoncelli (2017) |
+| Hiperprior de escala | `tcc/compressor.py` | Ballé et al. (2018) |
+| Parametrização do código por média e escala | `tcc/compressor.py` | Minnen, Ballé e Toderici (2018) |
+| Modelo de contexto em xadrez, em duas passadas | `tcc/compressor.py` | He et al. (2021) |
+| Discriminador PatchGAN e perda combinada de reconstrução e adversarial | `tcc/modelos.py`, `tcc/treino.py` | Isola et al. (2017) |
+| Jogo minimax e forma não saturante da perda adversarial | `tcc/treino.py` | Goodfellow et al. (2014) |
+| Convoluções com stride no lugar de camadas de pooling | `tcc/modelos.py` | Radford, Metz e Chintala (2016) |
+| Conjunto STL-10 | `tcc/dados.py` | Coates, Ng e Lee (2011) |
+| JPEG: DCT por blocos de 8×8 e quantização | `tcc/taxa.py` | Wallace (1991) |
+| SSIM | `tcc/metricas.py` | Wang et al. (2004) |
+| LPIPS versão 0.1, com AlexNet | `tcc/lpips.py` | Zhang et al. (2018) |
+| FID | `tcc/fid.py` | Heusel et al. (2017) |
+| Otimizador AdamW | `tcc/treino.py` | Loshchilov e Hutter (2019) |
+
+Os pesos pré-treinados utilizados — AlexNet e camadas lineares do LPIPS, InceptionV3 do
+FID — são os das implementações de referência e pertencem aos seus autores; não estão
+incluídos neste repositório e são baixados na primeira execução.
+
+### Referências
+
+- BALLÉ, J.; LAPARRA, V.; SIMONCELLI, E. P. End-to-end optimized image compression. In: ICLR, 2017. Disponível em: https://arxiv.org/abs/1611.01704
+- BALLÉ, J. et al. Variational image compression with a scale hyperprior. In: ICLR, 2018. Disponível em: https://arxiv.org/abs/1802.01436
+- COATES, A.; NG, A. Y.; LEE, H. An analysis of single-layer networks in unsupervised feature learning. In: AISTATS, 2011. p. 215–223.
+- GOODFELLOW, I. et al. Generative adversarial nets. In: NeurIPS, 2014. v. 27. Disponível em: https://arxiv.org/abs/1406.2661
+- HE, D. et al. Checkerboard context model for efficient learned image compression. In: CVPR, 2021. Disponível em: https://arxiv.org/abs/2103.15306
+- HEUSEL, M. et al. GANs trained by a two time-scale update rule converge to a local Nash equilibrium. In: NeurIPS, 2017. v. 30. Disponível em: https://arxiv.org/abs/1706.08500
+- ISOLA, P. et al. Image-to-image translation with conditional adversarial networks. In: CVPR, 2017. p. 1125–1134. Disponível em: https://arxiv.org/abs/1611.07004
+- LOSHCHILOV, I.; HUTTER, F. Decoupled weight decay regularization. In: ICLR, 2019. Disponível em: https://arxiv.org/abs/1711.05101
+- MINNEN, D.; BALLÉ, J.; TODERICI, G. Joint autoregressive and hierarchical priors for learned image compression. In: NeurIPS, 2018. v. 31. Disponível em: https://arxiv.org/abs/1809.02736
+- RADFORD, A.; METZ, L.; CHINTALA, S. Unsupervised representation learning with deep convolutional generative adversarial networks. In: ICLR, 2016. Disponível em: https://arxiv.org/abs/1511.06434
+- THEIS, L. et al. Lossy image compression with compressive autoencoders. In: ICLR, 2017. Disponível em: https://arxiv.org/abs/1703.00395
+- WALLACE, G. K. The JPEG still picture compression standard. Communications of the ACM, v. 34, n. 4, p. 30–44, 1991.
+- WANG, Z. et al. Image quality assessment: from error visibility to structural similarity. IEEE Transactions on Image Processing, v. 13, n. 4, p. 600–612, 2004.
+- ZHANG, R. et al. The unreasonable effectiveness of deep features as a perceptual metric. In: CVPR, 2018. p. 586–595. Disponível em: https://arxiv.org/abs/1801.03924
+
+## 10. Licença
 
 O código é distribuído sob a [licença MIT](LICENSE). O conjunto STL-10, os pesos
 pré-treinados do LPIPS e da InceptionV3 e os artigos citados no TCC pertencem aos
 respectivos autores e não estão incluídos neste repositório.
 
-## 10. Como citar
+## 11. Como citar
 
 > GUEDES, Marco Antonio de Oliveira. **Avaliação comparativa de método de compressão de
 > imagem baseado em *autoencoder* com treinamento adversarial em relação ao JPEG**. 2026.
