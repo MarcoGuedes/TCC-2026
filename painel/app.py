@@ -1,8 +1,10 @@
 """Painel local para analisar os resultados do experimento.
 
-Abrir:  python -m tcc painel        (ou: streamlit run painel/app.py)
-Roda só no seu computador (http://localhost:8501), lendo as pastas
-``resultados/`` e ``execucoes/``. Use o botão "Recarregar" após novas avaliações.
+TCC: Resultados -- inspeção das curvas taxa-distorção e das reconstruções.
+
+Aberto por ``python -m tcc painel``, ou ``streamlit run painel/app.py``. Executa
+somente em localhost (http://localhost:8501), lendo as pastas ``resultados/`` e
+``execucoes/``. O botão "Recarregar" atualiza a tela após novas avaliações.
 
 Abas:
     Resumo               tabela com todos os pontos avaliados e o significado de cada métrica

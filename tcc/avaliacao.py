@@ -1,21 +1,18 @@
-"""Avaliação no conjunto de teste: bpp, PSNR, SSIM, LPIPS e FID.
+"""Medição de bpp, PSNR, SSIM, LPIPS e FID no conjunto de teste.
 
-Uso:
-    avaliador = Avaliador()
-    avaliar_jpeg(avaliador)                            # todas as qualidades do JPEG
-    avaliar_execucao(avaliador, "execucoes/cae_d1024_s41")
+TCC: Protocolo de Avaliação por Faixas de Compressão.
 
-Cada ponto avaliado (uma qualidade do JPEG ou um modelo treinado) gera:
+O conjunto de teste são as 8.000 imagens oficiais do STL-10 menos aquelas que
+possuem cópia idêntica entre as não rotuladas usadas no treino. Cada ponto
+avaliado -- uma qualidade do JPEG ou um modelo treinado -- grava:
+
     resultados/metricas.csv          uma linha por ponto, com as médias no teste
-    resultados/por_imagem/<nome>.npz bpp, PSNR, SSIM e LPIPS de cada imagem de teste
-    resultados/posicoes_teste.npy    posições, no teste oficial, das imagens avaliadas
-
-O teste usa as 8.000 imagens oficiais menos as que têm cópia idêntica entre as
-não rotuladas usadas no treino.
+    resultados/por_imagem/<nome>.npz bpp, PSNR, SSIM e LPIPS de cada imagem
+    resultados/posicoes_teste.npy    posições, no teste oficial, das avaliadas
     resultados/amostras/<nome>.npy   reconstruções de algumas imagens, para o painel
-    resultados/amostras/original.npy as mesmas imagens originais (referência)
+    resultados/amostras/original.npy as mesmas imagens originais, como referência
 
-Reavaliar um ponto substitui a linha antiga no CSV.
+Reavaliar um ponto substitui a linha correspondente no CSV.
 """
 from __future__ import annotations
 

@@ -1,11 +1,10 @@
 """Leitura de pesos salvos pelo PyTorch (``.pth``) sem instalar o PyTorch.
 
-Uso:
-    pesos = ler_pth("alexnet.pth")     # dict nome -> np.ndarray (float32)
+Infraestrutura para carregar os pesos de referência do LPIPS.
 
-Aceita os dois formatos do ``torch.save``: o atual (arquivo zip) e o antigo
-(pickles em sequência, usado até o PyTorch 1.5). Só tensores float32 são lidos,
-o que basta para redes pré-treinadas comuns.
+São aceitos os dois formatos do ``torch.save``: o atual, em arquivo zip, e o
+antigo, com pickles em sequência, utilizado até o PyTorch 1.5. Apenas tensores
+float32 são lidos, o que basta para as redes pré-treinadas empregadas.
 """
 from __future__ import annotations
 

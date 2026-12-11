@@ -1,23 +1,22 @@
-"""Compressor treinado para taxa e distorção ao mesmo tempo (modelo "rd").
+"""Compressor otimizado para taxa e distorção simultaneamente (modelos "rd" e "rdgan").
 
-Uso:
-    compressor = CompressorRD(canais=64)
-    reconstrucao, bits = compressor(imagens, training=False)   # bits por imagem
-    perdas = perda_rd(imagens, reconstrucao, bits, lambda_taxa=0.02)
+TCC: Arquitetura dos Modelos Propostos -- arquitetura final.
 
 Diferenças em relação ao CAE de ``modelos.py``:
+
     * totalmente convolucional: o código é um mapa 12x12xN em que cada posição
       descreve a sua região da imagem, em vez de um vetor único para a imagem toda;
     * blocos residuais em cada escala;
-    * a taxa entra na perda, então a rede aprende a gastar bits onde compensa;
-    * hiperprior: um segundo código, pequeno (3x3), informa a média e a escala
-      de cada posição do código principal, o que reduz o custo da entropia.
+    * a taxa integra a função de perda, de modo que a rede aprende a gastar bits
+      onde compensa;
+    * hiperprior: um segundo código, de 3x3, informa a média e a escala de cada
+      posição do código principal, o que reduz o custo de entropia.
 
 Os dois códigos são arredondados para inteiros na avaliação e recebem ruído
-uniforme em [-0,5; 0,5] no treino, que imita o arredondamento e deixa o gradiente
-passar. Os bits são os que um codificador de entropia ideal gastaria. O decoder
-só precisa dos dois códigos para reconstruir a imagem, então a taxa medida inclui
-tudo o que precisaria ser transmitido.
+uniforme em [-0,5; 0,5] no treino, que imita o arredondamento e preserva o
+gradiente. Os bits correspondem ao que um codificador de entropia ideal gastaria.
+O decoder depende apenas dos dois códigos, de modo que a taxa medida inclui tudo
+o que precisaria ser transmitido.
 """
 from __future__ import annotations
 

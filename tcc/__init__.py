@@ -1,8 +1,8 @@
 """Compressão de imagens: JPEG x CAE x AE-GAN.
 
 Ao importar o pacote, as DLLs do CUDA instaladas pelo pip (pacotes ``nvidia-*``)
-são registradas para que o TensorFlow encontre a GPU no Windows. Isso precisa
-acontecer antes de qualquer ``import tensorflow``, por isso fica aqui.
+são registradas para que o TensorFlow encontre a GPU no Windows. O registro
+precisa ocorrer antes de qualquer ``import tensorflow``.
 """
 import glob
 import os

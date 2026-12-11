@@ -1,10 +1,9 @@
 """Configuração central: pastas, hiperparâmetros e grade de experimentos.
 
-Para mudar o experimento, altere os valores deste arquivo. Cada treino grava a
-configuração usada em ``execucoes/<nome>/config.json``, então mudanças aqui não
-afetam execuções que já terminaram.
+Cada treino grava a configuração utilizada em ``execucoes/<nome>/config.json``,
+de modo que alterações neste arquivo não afetam execuções já concluídas.
 
-Este módulo não importa o TensorFlow, para que o painel também possa usá-lo.
+Este módulo não importa o TensorFlow, para que o painel também possa utilizá-lo.
 """
 from __future__ import annotations
 

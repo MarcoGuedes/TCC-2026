@@ -1,4 +1,4 @@
-"""Linha de comando do experimento. Rode a partir da raiz do projeto:
+"""Interface de linha de comando do experimento, executada na raiz do projeto.
 
     python -m tcc baixar                         baixa o STL-10
     python -m tcc treinar --modelo cae --latente 1024
@@ -7,14 +7,14 @@
     python -m tcc grade aegan                    treina todos os AE-GAN da grade
     python -m tcc grade rd --nao-rotuladas 20000 treina o compressor RD em cada peso da taxa
     python -m tcc avaliar                        avalia JPEG e modelos ainda não avaliados
-    python -m tcc teste-extra --conjuntos 96 4k  testa imagens fora do treino, da validação e do teste
+    python -m tcc teste-extra --conjuntos 96 4k  avalia imagens fora do treino, da validação e do teste
     python -m tcc decis                          compara com o JPEG por decis de complexidade
     python -m tcc tudo                           baixar + grade cae + grade aegan + avaliar
     python -m tcc tudo --aumento                 o mesmo, com aumento de dados no treino
     python -m tcc painel                         abre a tela de resultados no navegador
 
-Use ``--ajuda`` em qualquer comando para ver as opções. Treinos interrompidos
-continuam de onde pararam ao repetir o mesmo comando.
+A opção ``--ajuda`` lista as opções de cada comando. Treinos interrompidos
+continuam da última época concluída quando o mesmo comando é repetido.
 """
 from __future__ import annotations
 

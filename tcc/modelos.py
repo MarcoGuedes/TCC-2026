@@ -1,12 +1,13 @@
-"""Arquiteturas: encoder, decoder e discriminador PatchGAN.
+"""Arquitetura inicial: encoder, decoder e discriminador PatchGAN.
 
-Uso:
-    encoder = construir_encoder(latente=1024)       # imagem (96,96,3) -> z (1024,) em [0, 1]
-    decoder = construir_decoder(latente=1024)       # z -> imagem (96,96,3) em [0, 1]
-    disc = construir_patchgan("46")                 # imagem -> mapa de logits (6,6,1)
+TCC: Arquitetura dos Modelos Propostos; Redes Adversariais Generativas (GAN) e
+Discriminador PatchGAN; Cálculo do Campo Receptivo do Discriminador.
 
-Para conferir campo receptivo e tamanho de cada variante:
-    python -m tcc.modelos
+O encoder leva uma imagem (96, 96, 3) a um vetor latente de dimensão d em [0, 1],
+e o decoder faz o caminho inverso. O discriminador PatchGAN produz um mapa de
+logits cujo campo receptivo define o tamanho do bloco avaliado como real ou
+reconstruído. Executar ``python -m tcc.modelos`` imprime o campo receptivo e o
+número de parâmetros de cada variante.
 """
 from __future__ import annotations
 
@@ -56,8 +57,8 @@ def construir_patchgan(campo: str = "46", batchnorm: bool = True) -> tf.keras.Mo
     """Discriminador que classifica cada patch da imagem como real ou falso.
 
     ``campo`` escolhe a variante em ``CAMPOS_RECEPTIVOS`` (tamanho do patch em
-    pixels). A saída é um mapa de logits, sem sigmoide: use entropia cruzada
-    binária com ``from_logits=True``. A primeira camada não tem BatchNorm;
+    pixels). A saída é um mapa de logits, sem sigmoide, e requer entropia
+    cruzada binária com ``from_logits=True``. A primeira camada não tem BatchNorm;
     ``batchnorm=False`` tira das demais também (treino adversarial mais estável).
     """
     strides = CAMPOS_RECEPTIVOS[campo]

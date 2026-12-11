@@ -1,20 +1,17 @@
 """FID (Fréchet Inception Distance) com a InceptionV3 do Keras.
 
-Uso:
-    fid = FID()
-    ref = fid.estatisticas(originais_u8)          # média e covariância das imagens reais
-    valor = fid.distancia(ref, fid.estatisticas(reconstrucoes_u8))
+TCC: Métricas de Avaliação -- FID.
 
-O FID compara a distribuição de dois conjuntos de imagens (não pares): cada
-imagem é redimensionada para 299x299 e vira um vetor de 2048 características
-da InceptionV3 treinada no ImageNet. Os conjuntos são resumidos por média e
-covariância e comparados pela distância de Fréchet. Quanto menor, mais as
-reconstruções se parecem, em conjunto, com as imagens reais.
+O FID compara a distribuição de dois conjuntos de imagens, e não pares: cada
+imagem é redimensionada para 299x299 e convertida em um vetor de 2048
+características da InceptionV3 treinada no ImageNet. Os conjuntos são resumidos
+por média e covariância e comparados pela distância de Fréchet. Quanto menor o
+valor, mais as reconstruções se assemelham, em conjunto, às imagens reais.
 
-O FID depende do número de imagens; compare sempre conjuntos do mesmo tamanho.
-Os valores absolutos podem diferir um pouco de outras implementações (que usam
-outra cópia dos pesos da Inception), mas a comparação entre métodos aqui é
-consistente porque todos usam a mesma rede.
+O FID depende do número de imagens, de modo que apenas conjuntos de mesmo tamanho
+são comparáveis. Os valores absolutos podem diferir de outras implementações, que
+utilizam outra cópia dos pesos da Inception, mas a comparação entre os métodos
+avaliados aqui é consistente por empregarem a mesma rede.
 """
 from __future__ import annotations
 

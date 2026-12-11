@@ -1,15 +1,22 @@
-"""Teste extra com imagens que ficaram fora do treino, da validação e do teste.
+"""Teste complementar com imagens fora do treino, da validação e do teste.
+
+TCC: Resultados -- imagens inéditas de 96x96 e em 4K.
 
 Conjuntos:
-    96   10 imagens 96x96, sorteadas entre as não rotuladas do STL-10 que nenhum treino usou
-    4k   imagens em dados/teste_extra/4k/, recortadas em 16:9 e reduzidas para 3840x2160
 
-Os modelos só aceitam 96x96, então cada imagem 4K é dividida em blocos 96x96, comprimidos um a um.
-O JPEG comprime a imagem inteira. O bpp conta só os dados codificados, como no teste principal.
-O LPIPS é a média por bloco 96x96, na escala em que os modelos foram avaliados. O FID fica de fora,
-pois não tem sentido com tão poucas imagens.
+    96   10 imagens 96x96 sorteadas entre as não rotuladas do STL-10 que nenhum
+         treino utilizou
+    4k   imagens em dados/teste_extra/4k/, recortadas em 16:9 e reduzidas para
+         3840x2160
+
+Os modelos aceitam apenas entradas de 96x96, de modo que cada imagem 4K é
+dividida em blocos de 96x96 comprimidos individualmente, enquanto o JPEG comprime
+a imagem inteira. O bpp conta somente os dados codificados, como no teste
+principal. O LPIPS é a média por bloco de 96x96, na escala em que os modelos
+foram avaliados. O FID fica de fora, por não ter sentido com tão poucas imagens.
 
 Saídas em resultados/teste_extra/:
+
     metricas.csv            uma linha por imagem e método
     resumo.csv              média por conjunto e método
     <conjunto>/<nome>.png   grade 96x96 ou recorte ampliado das imagens 4K

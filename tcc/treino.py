@@ -1,30 +1,30 @@
-"""Treino do CAE e do AE-GAN com retomada automática.
+"""Treino do CAE e do AE-GAN, com retomada automática.
 
-Uso:
-    from tcc.config import ConfigTreino
-    from tcc.treino import treinar
-    treinar(ConfigTreino(modelo="cae", latente=1024))
-    treinar(ConfigTreino(modelo="aegan", latente=1024, campo="46", lambda_rec=100))
-    treinar(ConfigTreino(modelo="rd", lambda_taxa=0.02))
+TCC: Procedimentos Metodológicos -- protocolo de treinamento; AE-GAN -- perda
+combinada de reconstrução e adversarial.
 
-Ao fim de cada época é salvo um checkpoint (pesos, otimizadores, época e
-contador do early stopping). Se o processo for interrompido (Ctrl+C, queda de
-energia), rodar o mesmo comando continua da última época salva.
+Ao fim de cada época é gravado um checkpoint com pesos, otimizadores, época e
+contador da parada antecipada. Se o processo for interrompido, repetir o mesmo
+comando continua da última época salva.
 
 Perdas:
-    CAE     L = L1(x, x̂)
-    AE-GAN  discriminador:      L_D = BCE(D(x), 1) + BCE(D(x̂), 0)
-            encoder + decoder:  L_G = λ_rec · L1(x, x̂) + λ_adv · BCE(D(x̂), 1)
-    RD      L = 1 - SSIM(x, x̂) + L1(x, x̂) + λ_lpips · LPIPS(x, x̂) + λ_taxa · bpp (tcc/compressor.py)
-    RD-GAN  L = L_RD + λ_adv · BCE(D(x̂), 1), começando do RD já treinado
+
+    CAE     L = L1(x, x_rec)
+    AE-GAN  discriminador:      L_D = BCE(D(x), 1) + BCE(D(x_rec), 0)
+            encoder + decoder:  L_G = lambda_rec L1(x, x_rec) + lambda_adv BCE(D(x_rec), 1)
+    RD      L = 1 - SSIM(x, x_rec) + L1(x, x_rec) + lambda_lpips LPIPS(x, x_rec)
+                + lambda_taxa bpp, definida em ``compressor.py``
+    RD-GAN  L = L_RD + lambda_adv BCE(D(x_rec), 1), a partir do RD já treinado
 
 Arquivos gerados em ``execucoes/<nome>/``:
-    config.json            configuração usada
+
+    config.json            configuração utilizada
     historico.csv          perdas e métricas de validação por época
-    melhor_*.weights.h5    pesos da época com menor L1 de validação (rd: menor perda de validação)
+    melhor_*.weights.h5    pesos da época com menor L1 de validação; nos modelos
+                           rd, da época com menor perda de validação
     final_*.weights.h5     pesos da última época
     concluido.json         presente quando o treino terminou
-    ckpt/                  checkpoints para retomada
+    ckpt/                  checkpoints de retomada
 """
 from __future__ import annotations
 

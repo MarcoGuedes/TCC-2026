@@ -1,14 +1,15 @@
 """Comparação com o JPEG por decis de complexidade das imagens de teste.
 
-Uso:
-    python -m tcc decis
+TCC: Resultados -- dependência da complexidade da imagem.
 
-As imagens são ordenadas pelo bpp do JPEG com qualidade 50, que cresce com a quantidade
-de detalhes, e separadas em 10 grupos de mesmo tamanho. Em cada grupo, o JPEG é
-interpolado no bpp de cada modelo, então todos são comparados nas mesmas imagens e com
-os mesmos bits. O FID fica de fora porque mede um conjunto grande, não imagens isoladas.
+As imagens são ordenadas pelo bpp do JPEG com qualidade 50, que cresce com a
+quantidade de detalhes, e separadas em 10 grupos de mesmo tamanho. Em cada grupo
+o JPEG é interpolado no bpp de cada modelo, de modo que todos são comparados nas
+mesmas imagens e com os mesmos bits. O FID fica de fora por medir um conjunto, e
+não imagens isoladas.
 
-Gera resultados/decis_complexidade.csv, com uma linha por decil e ponto de cada modelo.
+Gera resultados/decis_complexidade.csv, com uma linha por decil e ponto de cada
+modelo.
 """
 from __future__ import annotations
 

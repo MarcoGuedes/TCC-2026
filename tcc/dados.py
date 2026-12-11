@@ -1,9 +1,12 @@
 """Download, leitura e divisão do conjunto STL-10.
 
-Uso típico:
-    baixar_stl10()                      # uma vez (~2,6 GB, retoma se cair)
-    treino, val, teste = separar_dados(ConfigTreino())
-    ds = criar_dataset(treino, lote=32, embaralhar=True)
+TCC: Procedimentos Metodológicos -- conjunto de dados e divisão
+treino/validação/teste.
+
+As 5.000 imagens rotuladas de treino, somadas às não rotuladas solicitadas na
+configuração, são embaralhadas pela semente e divididas em treino e validação. O
+teste é o conjunto oficial de 8.000 imagens, do qual ``teste_sem_copias`` remove
+as que aparecem, idênticas, entre as não rotuladas usadas no treino.
 """
 from __future__ import annotations
 
@@ -138,7 +141,7 @@ def criar_dataset(imagens_u8: np.ndarray, lote: int, embaralhar: bool, semente: 
                   aumentar: bool = False):
     """Cria um ``tf.data.Dataset`` que entrega lotes float32 em [0, 1].
 
-    ``aumentar=True`` aplica ``tcc.aumento.aumentar_lote`` (use só no treino).
+    ``aumentar=True`` aplica ``tcc.aumento.aumentar_lote``, apenas no treino.
 
     Conjuntos pequenos são copiados para dentro do dataset. Os grandes (com as
     imagens não rotuladas passam de 2 GB, o limite do TensorFlow) ficam na

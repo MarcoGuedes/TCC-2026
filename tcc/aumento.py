@@ -1,18 +1,15 @@
-"""Aumento de dados: variações aleatórias das imagens de treino a cada época.
+"""Aumento de dados aplicado às imagens de treino a cada época.
 
-Uso:
-    from tcc.aumento import aumentar_lote
-    ds = ds.map(aumentar_lote)          # lotes float32 em [0, 1], forma (N, 96, 96, 3)
+TCC: Procedimentos Metodológicos -- aumento de dados.
 
-Ou, no treino, ``ConfigTreino(aumento=True)``. Só o conjunto de treino passa por
-aqui: validação e teste são sempre usados como estão.
+Somente o conjunto de treino passa por este módulo; validação e teste são
+utilizados sem alteração. Cada imagem do lote recebe, de forma independente:
 
-Cada imagem do lote recebe, de forma independente:
-    espelhamento horizontal   com probabilidade 0,5
+    espelhamento horizontal   probabilidade 0,5
     recorte aleatório         área de 60% a 100% e proporção de 3:4 a 4:3,
                               redimensionado de volta para 96 x 96 (prob. 0,8)
-    brilho, contraste, cor    variações leves (até ±0,08 no brilho, ±15% nos demais)
-    desfoque leve             gaussiano (sigma 1) misturado à imagem (prob. 0,2)
+    brilho, contraste e cor   variações de até 0,08 no brilho e 15% nos demais
+    desfoque gaussiano        sigma 1, misturado à imagem (prob. 0,2)
 """
 from __future__ import annotations
 

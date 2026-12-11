@@ -1,11 +1,10 @@
 """Métricas de fidelidade pixel a pixel: PSNR e SSIM, uma por imagem.
 
-Uso:
-    psnr, ssim = psnr_ssim_por_imagem(originais_u8, reconstrucoes_u8)
+TCC: Métricas de Avaliação -- PSNR e SSIM.
 
-PSNR = 10·log10(255² / MSE), em dB; maior é melhor.
-SSIM compara luminância, contraste e estrutura em janelas 11x11; 1 = idênticas.
-As métricas perceptuais estão em ``lpips.py`` (LPIPS) e ``fid.py`` (FID).
+PSNR = 10 log10(255^2 / MSE), em dB; quanto maior, melhor. O SSIM compara
+luminância, contraste e estrutura em janelas 11x11, sendo 1 a identidade. As
+métricas perceptuais estão em ``lpips.py`` e ``fid.py``.
 """
 from __future__ import annotations
 

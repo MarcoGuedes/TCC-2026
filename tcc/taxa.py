@@ -1,22 +1,22 @@
-"""Taxa de compressão em bits por pixel (bpp) para o JPEG e para os modelos neurais.
+"""Taxa de compressão em bits por pixel (bpp) do JPEG e dos modelos neurais.
+
+TCC: Padrão JPEG; Bits por Pixel (bpp); Estimativa de Bits por Pixel (bpp) para
+os Modelos Neurais.
 
 JPEG
-    ``comprimir_jpeg(imagens, qualidade)`` codifica e decodifica cada imagem com o
-    Pillow (subamostragem de cor 4:2:0) e mede dois valores por imagem:
-      * bpp do arquivo inteiro (``bpp_total``);
-      * bpp só dos dados codificados (``bpp``), sem o cabeçalho e as tabelas.
-    Em imagens 96x96 o cabeçalho ocupa ~0,5 bpp; os modelos neurais não têm esse
-    custo, então as curvas usam ``bpp`` e ``bpp_total`` fica como referência.
+    ``comprimir_jpeg`` codifica e decodifica cada imagem com o Pillow, com
+    subamostragem de cor 4:2:0, e mede dois valores por imagem: o bpp do arquivo
+    inteiro (``bpp_total``) e o bpp apenas dos dados codificados (``bpp``), sem o
+    cabeçalho e as tabelas. Em imagens 96x96 o cabeçalho ocupa cerca de 0,5 bpp,
+    custo que os modelos neurais não têm; por isso as curvas usam ``bpp`` e
+    ``bpp_total`` permanece como referência.
 
 Modelos neurais
-    O código latente z (em [0, 1]) é quantizado em 8 bits: q = round(255·z).
-    O custo em bits é estimado por um modelo de entropia fatorado: um histograma
-    por componente de q, ajustado no treino e aplicado ao teste:
-
-        modelo = ajustar_modelo_entropia(q_treino)
-        bpp_por_imagem = bits_por_imagem(q_teste, modelo) / (96 * 96)
-
-    O resultado é o tamanho que um codificador de entropia ideal atingiria.
+    O código latente z, em [0, 1], é quantizado em 8 bits por q = round(255 z). O
+    custo em bits é estimado por um modelo de entropia fatorado, um histograma por
+    componente de q, ajustado no treino e aplicado ao teste. O resultado é o
+    tamanho que um codificador de entropia ideal atingiria, e não a medição de um
+    codec real.
 """
 from __future__ import annotations
 

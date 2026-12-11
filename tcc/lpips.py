@@ -1,20 +1,19 @@
 """LPIPS (versão 0.1, rede AlexNet) implementado em TensorFlow.
 
-Uso:
-    lpips = LPIPS()                                # baixa os pesos na primeira vez
-    distancias = lpips(originais_u8, reconstrucoes_u8)   # uma distância por imagem
+TCC: Métricas de Avaliação -- LPIPS.
 
-Quanto menor o valor, mais parecidas as imagens são para a percepção humana
-(0 = idênticas). O cálculo:
-  1. as imagens vão para [-1, 1] e são normalizadas por canal;
-  2. passam pela AlexNet pré-treinada e são extraídas 5 camadas de ativação;
-  3. em cada camada, as ativações são normalizadas no eixo dos canais, a
-     diferença ao quadrado é ponderada por canal (pesos aprendidos do LPIPS) e
+Quanto menor o valor, mais semelhantes as imagens são para a percepção humana,
+sendo 0 a identidade. O cálculo:
+
+  1. as imagens são levadas para [-1, 1] e normalizadas por canal;
+  2. passam pela AlexNet pré-treinada, da qual são extraídas 5 camadas de ativação;
+  3. em cada camada, as ativações são normalizadas no eixo dos canais, a diferença
+     ao quadrado é ponderada por canal, com os pesos aprendidos do LPIPS, e é
      tirada a média espacial;
   4. a distância é a soma das 5 camadas.
 
-Os pesos oficiais (AlexNet do torchvision e camadas lineares do LPIPS) são
-baixados uma vez, convertidos para Keras e guardados em ``dados/pesos/``.
+Os pesos de referência, a AlexNet do torchvision e as camadas lineares do LPIPS,
+são baixados uma vez, convertidos para Keras e guardados em ``dados/pesos/``.
 """
 from __future__ import annotations
 
